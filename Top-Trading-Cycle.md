@@ -89,7 +89,7 @@ We use Tarjan's strong connected components algorithm to identify these cycles. 
       TarjanSCC()
 ```
 ### Part 4: Bookkeeping and Conclusion
-For each cycle identified in the previous step (including cycles of 1, although we must first check to make sure that the cycle exists when only a single agent is returned in Part 3), we keep a record of the trades, the items that each agent receives (`finalgifts`), and the agents that have participated in a trade (`foundTCC`). We then mark in the preference lists of all other agents that a given item is no longer available.  
+For each cycle identified in the previous step (including cycles of 1, although we must first check to make sure that the cycle exists when only a single agent is returned), we keep a record of the trades, the items that each agent receives (`finalgifts`), and the agents that have participated in a trade (`foundTCC`). We then mark in the preference lists of all other agents that a given item is no longer available.  
   
 After the algorithm has iterated through each agent, the function returns. The list of trades and final items can be accessed via the global variables `trades` and `finalgifts`
 ```
@@ -120,4 +120,59 @@ m=[[4,2,1,3],
 [3,1,2,4],
 [1,3,2,4],
 [1,2,3,4]]
+toptradingcycle(m)
 ```
+Algorithm
+```
+After i = 0:
+edges = [[1, 4], [2, 3], [3, 1], [4, 1]]
+SCC = [[1, 4], [3], [2]]
+trades = [[1, 4], [4, 1]]
+finalgifts = [4, 2, 3, 1]
+foundTCC = [1, 0, 0, 1]
+
+After i = 1:
+edges = [[2, 3], [3, 3]]
+SCC = [[3], [2]]
+trades = [[1, 4], [4, 1]]
+finalgifts = [4, 2, 3, 1]
+foundTCC = [1, 0, 1, 1]
+
+For i = 2 and i = 3, the algorithm continues
+```
+Output:
+```
+>>> trades
+[[1, 4], [4, 1]]
+>>> finalgifts
+[4, 2, 3, 1]
+```
+
+## More Examples:
+```
+m=[[1,2,3,4],
+[1,3,2,4],
+[1,2,3,4],
+[1,2,3,4]]
+toptradingcycle(m)
+
+>>> trades
+[[2, 3], [3, 2]]
+>>> finalgifts
+[1, 3, 2, 4]
+```
+
+```
+m=[[4,2,1,3],
+[3,1,2,4],
+[1,3,2,4],
+[2,1,3,4]]
+toptradingcycle(m)
+
+>>> trades
+[[1, 4], [4, 2], [2, 3], [3, 1]]
+>>> finalgifts
+[4, 3, 1, 2]
+```
+
+See also: http://www.usaco.org/index.php?page=viewproblem2&cpid=1206
