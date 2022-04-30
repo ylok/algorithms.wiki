@@ -89,6 +89,9 @@ We use Tarjan's strong connected components algorithm to identify these cycles. 
       TarjanSCC()
 ```
 ### Part 4: Bookkeeping
+For each cycle identified in the previous step, we keep a record of the trades, the items that each agent receives (`finalgifts`), and the agents that have participated in a trade (`foundTCC`). We then mark in the preference lists of all other agents that a given item is no longer available.  
+  
+  
 ```
       # Part 4: Bookkeeping
       update=[]
