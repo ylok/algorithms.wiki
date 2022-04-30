@@ -88,21 +88,25 @@ We use Tarjan's strong connected components algorithm to identify these cycles. 
       # Part 3: Tarjan's SCC algorithm
       TarjanSCC()
 ```
-### Part 4: Bookkeeping
-For each cycle identified in the previous step, we keep a record of the trades, the items that each agent receives (`finalgifts`), and the agents that have participated in a trade (`foundTCC`). We then mark in the preference lists of all other agents that a given item is no longer available.  
+### Part 4: Bookkeeping and Conclusion
+For each cycle identified in the previous step (including cycles of 1, although we must first check to make sure that the cycle exists when only a single agent is returned in Part 3), we keep a record of the trades, the items that each agent receives (`finalgifts`), and the agents that have participated in a trade (`foundTCC`). We then mark in the preference lists of all other agents that a given item is no longer available.  
   
-  
+After the algorithm has iterated through each agent, the function returns. The list of trades and final items can be accessed via the global variables `trades` and `finalgifts`
 ```
       # Part 4: Bookkeeping
       update=[]
       for comp in SCC:
-         if len(comp)==1:
+         if len(comp)==1 and m[comp[0]-1][highestRemaining[comp[0]-1]]!=comp[0]:  # Agent-Array Indexing
             continue
-         for a in comp:
-            trades+=[[a,m[a-1][highestRemaining[a-1]]]]  # Agent-Array Indexing
-            finalgifts[a-1]=m[a-1][highestRemaining[a-1]]   # Agent-Array Indexing
-            foundTCC[a-1]=1   # Agent-Array Indexing
-            update+=[a]
+         elif len(comp)==1:
+            foundTCC[comp[0]-1]=1  # Agent-Array Indexing
+            update+=[comp[0]]
+         else:
+            for a in comp:
+               trades+=[[a,m[a-1][highestRemaining[a-1]]]]  # Agent-Array Indexing
+               finalgifts[a-1]=m[a-1][highestRemaining[a-1]]  # Agent-Array Indexing
+               foundTCC[a-1]=1  # Agent-Array Indexing
+               update+=[a]
       for a in update:
          for j in range(nVert):
             m[j][m[j].index(a)]=-1
