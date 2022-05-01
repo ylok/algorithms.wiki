@@ -197,8 +197,9 @@ finalgifts
 [1, 2, 5, 6, 7, 4, 3]
 ```
 
-Use the following code (Python 2.7.13) to generate more examples:
+Use the following code to generate more examples:
 ```
+# Written in Python 2.7.13
 import random
 def example(n):
    m = []
