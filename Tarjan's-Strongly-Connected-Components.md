@@ -150,7 +150,6 @@ TarjanSCC(nV,ed)
 Algorithm:
 ```
 # Note: ignore the values of soNum[0] and lowlink[0]. There is no 0th vertex in the graph
-# and the algorithm ignores them.
 Start at Vertex  1
 soNum   = [-1, 1, -1, -1, -1, -1]
 lowlink = [5, 1, 5, 5, 5, 5]
@@ -230,7 +229,7 @@ Note: If the algorithm had started from a different vertex e.g. 3, the search pa
 
 ## More examples
 Graph:  
-
+![Another example for Tarjan's strongly connected components algorithm](https://github.com/ylok/algorithms/blob/main/images/tarjanSCC_example2.png)
 
 Code:
 ```
@@ -244,6 +243,8 @@ SCC
 >>> SCC
 [[12, 13], [11], [14, 15, 16, 17], [1, 2, 3, 4, 5, 6, 7], [8, 10, 9], [18], [19, 21, 20]]
 ```
-Graph:  
-
-* add [12,10] to above
+If an edge is added going from 12->10, the output changes:
+```
+>>> SCC
+[[14, 15, 16, 17], [1, 2, 3, 4, 11, 12, 13, 10, 9, 8, 5, 6, 7], [18], [19, 21, 20]]
+```
