@@ -80,13 +80,13 @@ This recursive function is the core of the algorithm
 ```
 def strongconnect(v):
    # Initializations
-   global soNum
-   global soCounter
+   global soNum      # short for "Search Order Number"
+   global soCounter  # short for "Search Order Counter"
    global lowlink
    global onStack
    global stack
    global SCC
-   soNum[v]=soCounter
+   soNum[v]=soCounter 
    lowlink[v]=soCounter
    soCounter+=1
    onStack[v]=1
@@ -155,15 +155,15 @@ Start at Vertex  1
 soNum   = [-1, 1, -1, -1, -1, -1]
 lowlink = [5, 1, 5, 5, 5, 5]
 stack   = [1]
-Follow edge 1->2, at Vertex 2
+Follow edge 1->2, at Vertex 2 now
 soNum   = [-1, 1, 2, -1, -1, -1]
 lowlink = [5, 1, 2, 5, 5, 5]
 stack   = [1, 2]
-Follow edge 2->3, at Vertex 3
+Follow edge 2->3, at Vertex 3 now
 soNum   = [-1, 1, 2, 3, -1, -1]
 lowlink = [5, 1, 2, 3, 5, 5]
 stack   = [1, 2, 3]
-Follow edge 2->4, at Vertex 4
+Follow edge 2->4, at Vertex 4 now
 soNum   = [-1, 1, 2, 3, 4, -1]
 lowlink = [5, 1, 2, 3, 4, 5]
 stack   = [1, 2, 3, 4]
@@ -171,26 +171,33 @@ stack   = [1, 2, 3, 4]
 No edges outgoing from Vertex 4, evaluate Vertex 4 
 soNum   = [-1, 1, 2, 3, 4, -1]
 lowlink = [5, 1, 2, 3, 4, 5]
+stack   = [1, 2, 3, 4]
+The soNum and lowlink are the same for Vertex 4, therefore update SCC and stack
 SCC     = [[4]] 
 stack   = [1, 2, 3]
 Back at Vertex 3
 
-Follow edge 3->5, at Vertex 5
+Follow edge 3->5, at Vertex 5 now
 soNum   = [-1, 1, 2, 3, 4, 5]
 lowlink = [5, 1, 2, 3, 4, 5]
 stack   = [1, 2, 3, 5]
 
 Edge 5->2 goes to Vertex 2, which is already on the stack. Update lowlink
+
 No other edges outgoing from Vertex 5, evaluate Vertex 5
 soNum   = [-1, 1, 2, 3, 4, 5]
 lowlink = [5, 1, 2, 3, 4, 2]
-SCC     = [[4]] 
+stack   = [1, 2, 3, 5]
+The soNum and lowlink are the different for Vertex 5 (5!=2), therefore do nothing
+SCC     = [[4]]
 stack   = [1, 2, 3, 5]
 Back at Vertex 3
 
 No other edges outgoing from Vertex 3, evaluate Vertex 3
 soNum   = [-1, 1, 2, 3, 4, 5]
 lowlink = [5, 1, 2, 2, 4, 2]
+stack   = [1, 2, 3, 5]
+The soNum and lowlink are the different for Vertex 3 (3!=2), therefore do nothing
 SCC     = [[4]]
 stack   = [1, 2, 3, 5]
 Back at Vertex 2
@@ -198,6 +205,8 @@ Back at Vertex 2
 No other edges outgoing from Vertex 2, evaluate Vertex 2
 soNum   = [-1, 1, 2, 3, 4, 5]
 lowlink = [5, 1, 2, 2, 4, 2]
+stack   = [1, 2, 3, 5]
+The soNum and lowlink are the same for Vertex 2, therefore update SCC and stack
 SCC     = [[4], [2, 3, 5]] 
 stack   = [1]
 Back at Vertex 1
@@ -205,15 +214,19 @@ Back at Vertex 1
 No other edges outgoing from Vertex 1, evaluate Vertex 1
 soNum   = [-1, 1, 2, 3, 4, 5]
 lowlink = [5, 1, 2, 2, 4, 2]
+stack   = [1]
+The soNum and lowlink are the same for Vertex 1, therefore update SCC and stack
 SCC     = [[4], [2, 3, 5], [1]] 
 stack   = []
+
+All vertices have been visited. End function
 ```
 Output:
 ```
 >>> SCC
 [[4], [2, 3, 5], [1]]
 ```
-Note: if the algorithm had started from a different vertex (e.g. 3), the search path would have been different however the output would have been the same. 
+Note: If the algorithm had started from a different vertex e.g. 3, the search path would have been different however the output would have been the same. 
 
 ## More examples
 ```
