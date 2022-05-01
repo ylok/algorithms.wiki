@@ -183,6 +183,8 @@ lowlink = [5, 1, 2, 3, 4, 5]
 stack   = [1, 2, 3, 5]
 
 Edge 5->2 goes to Vertex 2, which is already on the stack. Update lowlink
+soNum   = [-1, 1, 2, 3, 4, 5]
+lowlink = [5, 1, 2, 3, 4, 2]
 
 No other edges outgoing from Vertex 5, evaluate Vertex 5
 soNum   = [-1, 1, 2, 3, 4, 5]
