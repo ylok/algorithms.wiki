@@ -202,7 +202,8 @@ SCC     = [[4]]
 stack   = [1, 2, 3, 5]
 Back at Vertex 2
 
-Edge 2->4 goes to Vertex 4, which has already been visited and is no longer on the stack i.e. is already part of a strongly connected component. Do nothing
+Edge 2->4 goes to Vertex 4, which has already been visited and is no longer on the stack 
+i.e. is already part of a strongly connected component. Do nothing
 
 No other edges outgoing from Vertex 2, evaluate Vertex 2
 soNum   = [-1, 1, 2, 3, 4, 5]
