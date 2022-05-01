@@ -45,9 +45,6 @@ See [tcc_and_tarjan.py](https://github.com/ylok/algorithms/blob/main/code/tcc_an
 ```
 def toptradingcycle(m):
    # Initializations
-   global nVert
-   global edges
-   global foundTCC
    global trades
    global finalgifts
    nVert=len(m)
@@ -86,7 +83,7 @@ After part 2, we have a list of edges that represent sides of a trade that each 
 We use Tarjan's strong connected components algorithm to identify these cycles. See the separate wiki page in this repository for an explanation of Tarjan's algorithm. The output of the algorithm will be the list of cycles (or, if an agent belongs to no cycle, it will simply return the agent).
 ```
       # Part 3: Tarjan's SCC algorithm
-      TarjanSCC()
+      TarjanSCC(nVert,edges,foundTCC)
 ```
 ### Part 4: Bookkeeping and Conclusion
 For each cycle identified in the previous step (including cycles of 1, although we must first check to make sure that the cycle exists when only a single agent is returned), we keep a record of the trades, the items that each agent receives (`finalgifts`), and the agents that have participated in a trade (`foundTCC`). We then mark in the preference lists of all other agents that a given item is no longer available.  
