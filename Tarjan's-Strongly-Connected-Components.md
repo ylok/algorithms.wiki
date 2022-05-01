@@ -141,5 +141,85 @@ Because the algorithm will search out the entire subtree from the current vertex
 After the recursion, the algorithm returns back to the TarjanSCC() function.
 
 ## Example walkthrough
+Input:
+```
+nV=5
+ed=[[1,2],[2,3],[3,4],[2,4],[3,5],[5,2]]
+TarjanSCC(nV,ed)
+```
+Algorithm:
+```
+# Note: ignore the values of soNum[0] and lowlink[0]. There is no 0th vertex in the graph
+# and the algorithm ignores them.
+Start at Vertex  1
+soNum   = [-1, 1, -1, -1, -1, -1]
+lowlink = [5, 1, 5, 5, 5, 5]
+stack   = [1]
+Follow edge 1->2, at Vertex 2
+soNum   = [-1, 1, 2, -1, -1, -1]
+lowlink = [5, 1, 2, 5, 5, 5]
+stack   = [1, 2]
+Follow edge 2->3, at Vertex 3
+soNum   = [-1, 1, 2, 3, -1, -1]
+lowlink = [5, 1, 2, 3, 5, 5]
+stack   = [1, 2, 3]
+Follow edge 2->4, at Vertex 4
+soNum   = [-1, 1, 2, 3, 4, -1]
+lowlink = [5, 1, 2, 3, 4, 5]
+stack   = [1, 2, 3, 4]
+
+No edges outgoing from Vertex 4, evaluate Vertex 4 
+soNum   = [-1, 1, 2, 3, 4, -1]
+lowlink = [5, 1, 2, 3, 4, 5]
+SCC     = [[4]] 
+stack   = [1, 2, 3]
+Back at Vertex 3
+
+Follow edge 3->5, at Vertex 5
+soNum   = [-1, 1, 2, 3, 4, 5]
+lowlink = [5, 1, 2, 3, 4, 5]
+stack   = [1, 2, 3, 5]
+
+Edge 5->2 goes to Vertex 2, which is already on the stack. Update lowlink
+No other edges outgoing from Vertex 5, evaluate Vertex 5
+soNum   = [-1, 1, 2, 3, 4, 5]
+lowlink = [5, 1, 2, 3, 4, 2]
+SCC     = [[4]] 
+stack   = [1, 2, 3, 5]
+Back at Vertex 3
+
+No other edges outgoing from Vertex 3, evaluate Vertex 3
+soNum   = [-1, 1, 2, 3, 4, 5]
+lowlink = [5, 1, 2, 2, 4, 2]
+SCC     = [[4]]
+stack   = [1, 2, 3, 5]
+Back at Vertex 2
+
+No other edges outgoing from Vertex 2, evaluate Vertex 2
+soNum   = [-1, 1, 2, 3, 4, 5]
+lowlink = [5, 1, 2, 2, 4, 2]
+SCC     = [[4], [2, 3, 5]] 
+stack   = [1]
+Back at Vertex 1
+
+No other edges outgoing from Vertex 1, evaluate Vertex 1
+soNum   = [-1, 1, 2, 3, 4, 5]
+lowlink = [5, 1, 2, 2, 4, 2]
+SCC     = [[4], [2, 3, 5], [1]] 
+stack   = []
+```
+Output:
+```
+>>> SCC
+[[4], [2, 3, 5], [1]]
+```
+Note: if the algorithm had started from a different vertex (e.g. 3), the search path would have been different however the output would have been the same. 
 
 ## More examples
+```
+nVert=17
+edges=[[10,9],[9,8],[8,10],[8,1],[1,2],[2,3],[3,4],[4,1],
+[1,11],[11,12],[12,13],[13,12],[1,5],[5,6],[6,7],[7,1],
+[6,14],[14,15],[15,16],[15,17],[16,17],[17,14]]
+* add [12,10] to above
+```
