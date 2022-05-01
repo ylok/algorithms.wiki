@@ -179,4 +179,34 @@ finalgifts
 [4, 3, 1, 2]
 ```
 
+```
+m=[[3, 4, 6, 1, 7, 5, 2], 
+[2, 5, 4, 6, 3, 7, 1], 
+[6, 5, 1, 4, 7, 3, 2], 
+[6, 4, 3, 2, 1, 5, 7], 
+[7, 1, 2, 5, 6, 4, 3], 
+[4, 1, 6, 2, 3, 7, 5], 
+[6, 3, 2, 1, 7, 4, 5]]
+toptradingcycle(m)
+trades
+finalgifts
+
+>>> trades
+[[6, 4], [4, 6], [3, 5], [5, 7], [7, 3]]
+>>> finalgifts
+[1, 2, 5, 6, 7, 4, 3]
+```
+
+Use the following code to generate more examples:
+```
+import random
+def example(n):
+   m = []
+   for i in range(n):
+      l=[j+1 for j in range(n)]
+      random.shuffle(l)
+      m+=[l]
+   return m
+```
+
 See also: http://www.usaco.org/index.php?page=viewproblem2&cpid=1206
