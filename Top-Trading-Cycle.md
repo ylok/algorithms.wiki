@@ -38,7 +38,7 @@ The algorithm found two trades: Agent 1 gives Item 1 to Agent 4, and Agent 4 giv
 Because of how the algorithm works, an agent will never possess an "intermediate" item i.e. the agent will only either possess its starting item or the item it receives from a trade. If an agent participates in a trade, it will only participate in two trades: one where it gives its starting item away and one where it receives its final item (which is the most desired item the agent could receive when only trades that benefit everyone are made).
 
 ## Implementation
-See tcc_and_tarjan.py in this repository
+See [tcc_and_tarjan.py](https://github.com/ylok/algorithms/blob/main/code/tcc_and_tarjan.py)
 
 ## Explanation
 ### Initializations
