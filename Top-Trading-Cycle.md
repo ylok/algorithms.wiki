@@ -14,7 +14,7 @@ m=[[4,2,1,3],
 [1,3,2,4],
 [1,2,3,4]]
 ```
-In this example, the 1st agent wants the 4th item the most, the 2nd item the second-most, and so on...
+In this example, the 1st agent possesses the 1st item but wants the 4th item the most, the 2nd item the second-most, and so on...
 
 ### Note 
 The agents and items and indexed from 1,2,...to N while the algorithm will index the agents and items from 0,1,... to N-1 in the arrays and matrices. This is a preference of us (the coders). We will mark where this affects the algorithm (search the page for "Agent-Array Indexing").
