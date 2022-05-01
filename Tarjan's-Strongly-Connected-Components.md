@@ -138,7 +138,7 @@ For the current vertex, after traversing all out-going edges from this vertex (a
   
 Because the algorithm will search out the entire subtree from the current vertex before deciding if it belongs to a strongly connected component or not, it will naturally identify any strongly connected components that are further downstream and remove them from the stack first before identifying the strongly connected component of the current vertex. Therefore what is left on the stack will only be those vertices that are not yet part of a strongly connected component but that belong to the strongly connected component of the current vertex; if they didn't, they would have been removed from the stack previously.
 
-After the recursion, the algorithm returns back to the TarjanSCC() function.
+After all vertices that are reachable from the starting vertex have been visited, the algorithm returns back to the TarjanSCC() function.
 
 ## Example walkthrough
 Input:
