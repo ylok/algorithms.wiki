@@ -155,6 +155,8 @@ m=[[1,2,3,4],
 [1,2,3,4],
 [1,2,3,4]]
 toptradingcycle(m)
+trades
+finalgifts
 
 >>> trades
 [[2, 3], [3, 2]]
@@ -168,6 +170,8 @@ m=[[4,2,1,3],
 [1,3,2,4],
 [2,1,3,4]]
 toptradingcycle(m)
+trades
+finalgifts
 
 >>> trades
 [[1, 4], [4, 2], [2, 3], [3, 1]]
