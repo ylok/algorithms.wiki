@@ -147,6 +147,7 @@ nV=5
 ed=[[1,2],[2,3],[3,4],[2,4],[3,5],[5,2]]
 TarjanSCC(nV,ed)
 ```
+![Example of a directed graph for Tarjan Strongly Connected Components (SCC) algorithm](https://github.com/ylok/algorithms/blob/main/images/tarjanSCC_example1.png)  
 Algorithm:
 ```
 # Note: ignore the values of soNum[0] and lowlink[0]. There is no 0th vertex in the graph
@@ -200,6 +201,8 @@ The soNum and lowlink are the different for Vertex 3 (3!=2), therefore do nothin
 SCC     = [[4]]
 stack   = [1, 2, 3, 5]
 Back at Vertex 2
+
+Edge 2->4 goes to Vertex 4, which has already been visited and is no longer on the stack i.e. is already part of a strongly connected component. Do nothing
 
 No other edges outgoing from Vertex 2, evaluate Vertex 2
 soNum   = [-1, 1, 2, 3, 4, 5]
